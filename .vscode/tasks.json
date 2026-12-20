@@ -2,13 +2,13 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Git: Pull origin main",
+            "label": "Git: Pull origin dev",
             "type": "shell",
             "command": "git",
             "args": [
                 "pull",
                 "origin",
-                "Dev"
+                "dev"
             ],
             "runOptions": {
                 "runOn": "folderOpen"
