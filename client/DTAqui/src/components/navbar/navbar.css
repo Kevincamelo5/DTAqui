@@ -1,0 +1,12 @@
+.navbar {
+    background-color: #087F8C;
+    color: #faebd7;
+    flex: w-full;
+    justify-content: center;
+}
+
+.pages-menu {}
+
+.pages-nemu:hover {
+    background-color: #F47C6A;
+}

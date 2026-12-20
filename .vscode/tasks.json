@@ -1,27 +1,60 @@
 {
-    "version": "2.0.0",
-    "tasks": [
-        {
-            "label": "Git: Pull origin dev",
-            "type": "shell",
-            "command": "git",
-            "args": [
-                "pull",
-                "origin",
-                "dev"
-            ],
-            "runOptions": {
-                "runOn": "folderOpen"
-            },
-            "problemMatcher": [],
-            "presentation": {
-                "echo": true,
-                "reveal": "always",
-                "focus": false,
-                "panel": "dedicated",
-                "showReuseMessage": true,
-                "clear": false
-            }
-        }
-    ]
+  // Para ver estas tareas: Terminal > Run Task... (o Ctrl+Shift+P > "Tasks: Run Task")
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Git: Push",
+      "type": "shell",
+      "command": "git push",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+      // Para que se ejecute sola al abrir la carpeta, descomenta:
+      // "runOptions": { "runOn": "folderOpen" }
+    },
+    {
+      "label": "Git: Add",
+      "type": "shell",
+      "command": "git add -A",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "Git: Commit",
+      "type": "shell",
+      "command": "git commit -m \"${input:commitMsg}\"",
+      "dependsOn": "Git: Add",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      // Esta es la que normalmente usarás: agrega todo, hace commit y hace push
+      "label": "Git: Commit y Push",
+      "dependsOrder": "sequence",
+      "dependsOn": ["Git: Commit", "Git: Push"],
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "commitMsg",
+      "type": "promptString",
+      "description": "Mensaje del commit",
+      "default": "update"
+    }
+  ]
 }
